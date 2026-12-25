@@ -4,7 +4,7 @@
 import Logo from '@/public/WHL.png';
 import { useState } from 'react';
 
-const menutags = ["Home", "Services", "Work", "About", "More"];
+const menutags = ["Home", "About", "Services", "Work", "Contact", "More"];
 
 
 export default function Hero() {
