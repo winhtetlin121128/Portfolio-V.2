@@ -20,7 +20,7 @@ export default function Hero({ HomeRef, AboutRef, ScrollToSection } : any) {
     } 
 
     return (
-        <div className="w-full h-18 flex justify-center items-center sticky z-50 top-0 backdrop-blur-lg border-b border-[#ffffff]/20">
+        <div className="w-full h-18 flex justify-center items-center sticky z-50 top-0">
             <nav className="w-full lg:w-320 h-full pl-10 pr-10 flex justify-between lg:justify-center items-center">
                 <div className='h-full flex justify-start items-center w-[20%] gap-3'>
                     <img src={Logo.src} className='w-14'/>

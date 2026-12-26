@@ -54,7 +54,7 @@ export default function Hero({ HomeRef  } : any) {
 
                             <div className='h-[80%] w-0.5 bg-[#ffffff]/20 ml-5 mr-5'></div>
 
-                            <span className='text-[12px] font-[Inter] font-medium'>1+ EXPERIENCE</span>
+                            <span className='text-[12px] font-[Inter] font-medium text-center md:text-start lg:text-start'>1+ EXPERIENCE</span>
                         </div>
                     </div>
 
@@ -62,7 +62,7 @@ export default function Hero({ HomeRef  } : any) {
                     initial = {{ opacity: 0, y: 50 }}
                     animate = {{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.30, duration: 1 }}
-                    className='w-full lg:-[50%] flex justify-center items-center relative scale-[0.8]'>
+                    className='w-full lg:-[50%] flex justify-center items-center relative scale-[0.63] lg:scale-[1]'>
                         <div className='w-100 h-100 border border-[#ffffff]/20 bg-[#ffffff]/5 rounded-4xl flex justify-center items-center lg:ml-10'>
                             <div style={{ backgroundImage: `url(${Me.src})`}} className='w-95 h-95 bg-cover bg-center rounded-2xl'></div>
                         </div>
