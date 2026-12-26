@@ -8,13 +8,14 @@ import Aboutsection from '@/components/about';
 import Worksection from '@/components/work';
 
 import { motion, AnimatePresence } from 'motion/react';
+import type { RefObject } from "react";
 
 import {
   AnimatedSpan,
   Terminal,
   TypingAnimation,
 } from "@/components/ui/terminal"
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function App() {
 
@@ -27,6 +28,18 @@ export default function App() {
 
     return () => clearTimeout(timer);
   }, []);
+
+  // Scroll to section
+  const ScrollToSection = (ref: RefObject<HTMLDivElement | null>) => {
+    ref.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const HomeRef = useRef(null);
+  const AboutRef = useRef(null);
+
 
   return (
     <div className="w-full h-full bg-[#07080a]">
@@ -60,9 +73,17 @@ export default function App() {
             }}
             className="w-full h-full"
           >
-            <Navbar />
-            <Herosection />
-            <Aboutsection />
+            <Navbar 
+            ScrollToSection = { ScrollToSection }
+            HomeRef = { HomeRef }
+            AboutRef = {AboutRef}
+            />
+            <Herosection 
+            HomeRef = { HomeRef }
+            />
+            <Aboutsection 
+            AboutRef = {AboutRef}
+            />
             <Servicesection />
             <Worksection />
           </motion.div>

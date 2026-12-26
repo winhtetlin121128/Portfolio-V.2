@@ -3,16 +3,24 @@
 
 import Logo from '@/public/WHL.png';
 import { useState } from 'react';
+import type { RefObject } from 'react';
 
-const menutags = ["Home", "About", "Services", "Work", "Contact", "More"];
+const menutags = ["Home", "About", "Services", "Work", "Contact", "More"] as const;
 
 
-export default function Hero() {
+export default function Hero({ HomeRef, AboutRef, ScrollToSection } : any) {
 
     const [isActived, setIsActived] = useState("Home")
 
+    const handleMenu = (tag : string) => {
+        setIsActived(tag)
+
+        tag === "Home" ? ScrollToSection(HomeRef) : ""
+        tag === "About" ? ScrollToSection(AboutRef) : ""
+    } 
+
     return (
-        <div className="w-full h-18 flex justify-center items-center sticky z-50 top-0 border-b border-[#ffffff]/20 backdrop-blur-xl">
+        <div className="w-full h-18 flex justify-center items-center sticky z-50 top-0">
             <nav className="w-full lg:w-320 h-full pl-10 pr-10 flex justify-between lg:justify-center items-center">
                 <div className='h-full flex justify-start items-center w-[20%] gap-3'>
                     <img src={Logo.src} className='w-14'/>
@@ -24,7 +32,7 @@ export default function Hero() {
                         {
                             menutags.map((tag, index) => {
                                 return (
-                                    <li onClick={() => setIsActived(tag)} key={index} className={`--font-inter text-[13px] pl-3.5 pr-3.5 pt-1.5 pb-1.5 rounded-3xl cursor-pointer transition-all duration-200 ${ isActived === tag ? 'bg-[#c8f75c] text-[#000000]' : "text-[#ffffff]/70"}`}>
+                                    <li onClick={() => handleMenu(tag)} key={index} className={`--font-inter text-[13px] pl-3.5 pr-3.5 pt-1.5 pb-1.5 rounded-3xl cursor-pointer transition-all duration-200 ${ isActived === tag ? 'bg-[#c8f75c] text-[#000000]' : "text-[#ffffff]/70"}`}>
                                         {tag}
                                     </li>
                                 )

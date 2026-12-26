@@ -10,9 +10,11 @@ import Code from '@/public/code.png';
 
 import { motion } from 'motion/react';
 
-export default function Hero() {
+
+export default function Hero({ HomeRef  } : any) {
+
     return (
-        <div className="w-full min-h-screen relative flex justify-center pb-20">
+        <div ref={ HomeRef } className="w-full min-h-screen relative flex justify-center items-center pb-20">
             <div className="w-full lg:w-320 h-full">
                 <GridPattern
                     width={60}
@@ -62,7 +64,7 @@ export default function Hero() {
                     transition={{ delay: 0.30, duration: 1 }}
                     className='w-full lg:-[50%] flex justify-center items-center relative scale-[0.8]'>
                         <div className='w-100 h-100 border border-[#ffffff]/20 bg-[#ffffff]/5 rounded-4xl flex justify-center items-center lg:ml-10'>
-                            <div style={{ backgroundImage: `url(${Me.src})`}} className='w-95 h-95 bg-cover bg-center rounded-3xl'></div>
+                            <div style={{ backgroundImage: `url(${Me.src})`}} className='w-95 h-95 bg-cover bg-center rounded-2xl'></div>
                         </div>
 
                         <div className='absolute w-full h-100 pt-10 pb-10'>
