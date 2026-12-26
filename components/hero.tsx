@@ -14,7 +14,7 @@ import { motion } from 'motion/react';
 export default function Hero({ HomeRef  } : any) {
 
     return (
-        <div ref={ HomeRef } className="w-full min-h-screen relative flex justify-center items-center pb-20">
+        <div ref={ HomeRef } className="w-full h-full relative flex justify-center items-center pb-20">
             <div className="w-full lg:w-320 h-full">
                 <GridPattern
                     width={60}
@@ -67,13 +67,13 @@ export default function Hero({ HomeRef  } : any) {
                             <div style={{ backgroundImage: `url(${Me.src})`}} className='w-95 h-95 bg-cover bg-center rounded-2xl'></div>
                         </div>
 
-                        <div className='absolute w-full h-100 pt-10 pb-10'>
-                            <div className='h-10 flex justify-end items-center pr-0 md:pr-35 lg:pr-15 -mr-15 md:mr-0 lg:mr-0'>
+                        <div className='absolute w-100 h-100 pt-10 pb-10'>
+                            <div className='h-10 flex justify-end items-center pr-0 -mr-12'>
                                 <span className='bg-[#1d1f24] text-[#ffffff]/80 pl-3 pr-3 pt-1.5 pb-1.5 rounded-3xl font-[Inter] text-[13px] ring-1 ring-[#ffffff]/20 flex items-center justify-center gap-2'><div className='w-1.5 h-1.5 rounded-[50px] bg-[#c8f75c]'></div>React · Next.js</span>
                             </div>
 
-                            <div className='flex justify-start items-center -ml-20 md:ml-0 lg:ml-0 md:pl-20 lg:pl-20 mt-55'>
-                                <li className='bg-[#1d1f24] rounded-2xl pl-4 pr-4 pt-2 pb-2 ring-1 ring-[#ffffff]/20 flex gap-1 items-center gap-3'>
+                            <div className='flex justify-between items-center mt-55 '>
+                                <li className='bg-[#1d1f24] rounded-2xl pl-4 pr-4 pt-2 pb-2 ring-1 ring-[#ffffff]/20 flex items-center gap-3 -ml-8'>
                                     <div className='hidden md:flex lg:flex w-10 h-8 justify-center items-center bg-[#c8f75c] rounded-md font-[Inter] text-[13px]'><img src={Code.src} className='w-4 h-4'/></div>
                                     <div className='h-full w-30 lg:w-full md:w-full'>
                                         <span className=' text-[#ffffff] h-full rounded-3xl font-[Inter] text-[16px] flex items-center justify-start gap-2 font-bold'>1+ year</span>
@@ -81,7 +81,7 @@ export default function Hero({ HomeRef  } : any) {
                                     </div>
                                 </li>
 
-                                <li className='list-none pt-2 pb-2 pl-4 pr-4 bg-[#1d1f24] text-[#ffffff]/80 rounded-xl text-[13px] font-[Inter] -mt-25 ml-50 ring-1 ring-[#ffffff]/20 flex justify-center items-center gap-2'><img src={Location.src} className='w-3 h-3'/>Yangon</li>
+                                <li className='list-none pt-2 pb-2 pl-4 pr-4 bg-[#1d1f24] text-[#ffffff]/80 rounded-xl text-[13px] font-[Inter] -mt-25 -mr-19  ring-1 ring-[#ffffff]/20 flex justify-center items-center gap-2'><img src={Location.src} className='w-3 h-3'/>Yangon</li>
                             </div>
                         </div>
                     </motion.div>
