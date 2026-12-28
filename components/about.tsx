@@ -125,7 +125,7 @@ export default function About({ AboutRef } : any) {
                                 </div>
 
                                 <div className='h-full flex items-start'>
-                                    <span className='text-[#ffffff] font-[Inter] text-[12px] pl-4 pr-4 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl flex items-center justify-center gap-3 ring-1 ring-[#ffffff]/20'><div className='w-1.5 h-1.5 bg-yellow-400 rounded-[50px]'></div>FRONTEND Avaliable</span>
+                                    <span className='text-[#ffffff] font-[Inter] text-[12px] pl-4 pr-4 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl flex items-center justify-center gap-3 ring-1 ring-[#ffffff]/20'><div className='w-1.5 h-1.5 bg-yellow-400 rounded-[50px]'></div>Frontend Avaliable</span>
                                 </div>
                             </div>
                         </div>

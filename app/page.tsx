@@ -6,6 +6,7 @@ import Herosection from '@/components/hero';
 import Aboutsection from '@/components/about';
 import Worksection from '@/components/work';
 import Contactsection from '@/components/contact';
+import Footer from '@/components/footer';
 
 import { motion, AnimatePresence } from 'motion/react';
 import type { RefObject } from "react";
@@ -50,7 +51,7 @@ export default function App() {
   const HomeRef = useRef(null);
   const AboutRef = useRef(null);
   const WorkRef = useRef(null);
-
+  const ContactRef = useRef(null);
 
   return (
     <div className="w-full h-full bg-[#07080a]">
@@ -70,7 +71,7 @@ export default function App() {
               <AnimatedSpan>&gt; Loading projects &amp; case studies...</AnimatedSpan>
               <AnimatedSpan>&gt; Initializing React, TypeScript &amp; Tailwind UI.</AnimatedSpan>
               <AnimatedSpan>&gt; Ready for work &amp; client inquiries.</AnimatedSpan>
-              <TypingAnimation>Success! Welcome to my portfolio.</TypingAnimation>
+              <TypingAnimation>&gt; Welcome to my portfolio.</TypingAnimation>
             </Terminal>
           </motion.div>
         ) : (
@@ -89,6 +90,7 @@ export default function App() {
             HomeRef = { HomeRef }
             AboutRef = {AboutRef}
             WorkRef = {WorkRef}
+            ContactRef = {ContactRef}
             />
             <Herosection
             HomeRef = { HomeRef }
@@ -99,7 +101,10 @@ export default function App() {
             <Worksection 
             WorkRef = {WorkRef}
             />
-            <Contactsection />
+            <Contactsection
+            ContactRef = {ContactRef}
+            />
+            <Footer />
           </motion.div>
         )}
 

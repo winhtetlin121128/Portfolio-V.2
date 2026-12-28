@@ -4,6 +4,7 @@
 import Logo from '@/public/WHL.png';
 import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
+import Link from 'next/link'
 
 import {
   NavigationMenu,
@@ -17,7 +18,7 @@ import {
 const menutags = ["Home", "About", "Work", "Contact"] as const;
 
 
-export default function Hero({ HomeRef, AboutRef, WorkRef, ScrollToSection } : any) {
+export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToSection } : any) {
 
   const [isActived, setIsActived] = useState("Home");
   const [isScrolled, setIsScrolled] = useState(false);
@@ -28,6 +29,7 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ScrollToSection } : a
         tag === "Home" ? ScrollToSection(HomeRef) : ""
         tag === "About" ? ScrollToSection(AboutRef) : ""
         tag === "Work" ? ScrollToSection(WorkRef) : ""
+        tag === "Contact" ? ScrollToSection(ContactRef) : ""
   }
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ScrollToSection } : a
                                 <NavigationMenuItem>
                                 <NavigationMenuTrigger>More</NavigationMenuTrigger>
                                 <NavigationMenuContent>
-                                    <NavigationMenuLink>Resource</NavigationMenuLink>
+                                    <NavigationMenuLink render={<Link href='/resource' />}>Resource</NavigationMenuLink>
                                     <NavigationMenuLink>Blog</NavigationMenuLink>
                                     <NavigationMenuLink>Challenge</NavigationMenuLink>
                                     <NavigationMenuLink>Collbrate</NavigationMenuLink>

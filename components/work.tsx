@@ -31,12 +31,12 @@ export default function Work({WorkRef} : any) {
                             viewport={{ once: true}}
                             direction="up"
                             key={index}>
-                            <li className='h-100 w-90 bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20 list-none rounded-3xl flex flex-col overflow-hidden transition-all duration-300 hover:ring-1 hover:ring-[#c8f75c]/40 hover:-mt-1 maincard'>
-                              <div className='h-[70%] overflow-hidden'>
+                            <li className='h-95 w-90 bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20 list-none rounded-3xl flex flex-col overflow-hidden transition-all duration-300 hover:ring-1 hover:ring-[#c8f75c]/40 hover:-mt-1 maincard'>
+                              <div className='h-[75%] overflow-hidden'>
                                 <div style={{ backgroundImage: `url(${ Workcover[index].src })`}} className='maincardimg w-full h-full border-b border-[#ffffff]/20 bg-cover bg-center'></div>
                               </div>
 
-                              <div className='w-full h-[30%] pl-5 pr-5 pt-5 pb-5'>
+                              <div className='w-full h-[25%] pl-5 pr-5 pt-5 pb-5'>
                                 <span className='font-[LilitaOne] text-[#ffffff]/70 text-[13px] font-light'>PROJECT { index < 10 ? `0${index + 1}` : index}</span>
                                 <h3 className='text-[18px] font-[Inter] text-[#ffffff] font-bold mt-1'>{ data.name }</h3>
                               </div>
