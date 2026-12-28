@@ -3,12 +3,13 @@
 
 import Navbar from '@/components/navbar';
 import Herosection from '@/components/hero';
-import Servicesection from '@/components/service';
 import Aboutsection from '@/components/about';
 import Worksection from '@/components/work';
+import Contactsection from '@/components/contact';
 
 import { motion, AnimatePresence } from 'motion/react';
 import type { RefObject } from "react";
+import Lenis from 'lenis';
 
 import {
   AnimatedSpan,
@@ -29,6 +30,15 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const lenis = new Lenis();
+    function raf(time : number) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }, []);
+
   // Scroll to section
   const ScrollToSection = (ref: RefObject<HTMLDivElement | null>) => {
     ref.current?.scrollIntoView({
@@ -39,6 +49,7 @@ export default function App() {
 
   const HomeRef = useRef(null);
   const AboutRef = useRef(null);
+  const WorkRef = useRef(null);
 
 
   return (
@@ -73,19 +84,22 @@ export default function App() {
             }}
             className="w-full h-full"
           >
-            <Navbar 
+            <Navbar
             ScrollToSection = { ScrollToSection }
             HomeRef = { HomeRef }
             AboutRef = {AboutRef}
+            WorkRef = {WorkRef}
             />
-            <Herosection 
+            <Herosection
             HomeRef = { HomeRef }
             />
-            <Aboutsection 
+            <Aboutsection
             AboutRef = {AboutRef}
             />
-            <Servicesection />
-            <Worksection />
+            <Worksection 
+            WorkRef = {WorkRef}
+            />
+            <Contactsection />
           </motion.div>
         )}
 

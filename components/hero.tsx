@@ -14,7 +14,7 @@ import { motion } from 'motion/react';
 export default function Hero({ HomeRef  } : any) {
 
     return (
-        <div ref={ HomeRef } className="w-full h-full relative flex justify-center items-center pb-20">
+        <div ref={ HomeRef } className="w-full h-full relative flex justify-center items-center pb-20 border-b border-[#ffffff]/20">
             <div className="w-full lg:w-320 h-full">
                 <GridPattern
                     width={60}
@@ -29,7 +29,7 @@ export default function Hero({ HomeRef  } : any) {
 
                 <div className='relative w-full h-full flex flex-col lg:flex-row justify-center gap-20 lg:gap-1 pl-15 pr-10 pt-20'>
                     <div className='w-full lg:w-[50%] flex flex-col items-center lg:items-start lg:pr-10'>
-                        <span className='text-[#ffffff] font-[Inter] text-[13px] pl-4 pr-4 pt-1 pb-1 border border-[#ffffff]/20 rounded-3xl bg-[#ffffff]/10 flex items-center justify-center gap-3'><div className='w-2 h-2 bg-green-400 rounded-[50px]'></div> AVAILABLE FOR FREELANCE</span>
+                        <span className='text-[#ffffff] font-[Inter] text-[13px] pl-4 pr-4 pt-1 pb-1 border border-[#ffffff]/20 rounded-3xl bg-[#ffffff]/10 flex items-center justify-center gap-3'><div className='w-1.5 h-1.5 bg-green-400 rounded-[50px]'></div> AVAILABLE FOR FRONTEND</span>
                         <span className='text-[#ffffff]/60 font-[Inter] text-[15px] mt-10'>HI, I'M WIN HTET LIN</span>
                         <h3 className='text-[#ffffff] font-[Inter] text-[50px] font-bold leading-15 mt-5 text-center lg:text-start w-full'>Frontend Developer building <span className='text-[#c8f75c]'>clean</span>, responsive web experiences.</h3>
                         <p className='text-[#ffffff]/70 text-[15px] --font-inter lg:w-130 mt-3 text-center lg:text-start w-full'>Hi, I'm Win Htet Lin - a frontend developer with 1+ years of experience in React, Shadci, TailwindCss and Next.js, Knowledge in Node.js, Express and Prisma. I've built responsive, user-friendly apps and I'm passionate about clean, efficient UI that works seamlessly across devices.</p>
@@ -58,7 +58,7 @@ export default function Hero({ HomeRef  } : any) {
                         </div>
                     </div>
 
-                    <motion.div 
+                    <motion.div
                     initial = {{ opacity: 0, y: 50 }}
                     animate = {{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.30, duration: 1 }}

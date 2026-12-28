@@ -84,17 +84,29 @@ const Language = [
 ]
 
 const Tools = ["Git & GitHub", "Figma", "VS Code", "Postman", "Vercel", "Railway", "Neon"]
+import { motion } from 'motion/react';
+
+//animate
+const container = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
+}
+
+const items = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 }
+}
 
 import { GitHub, Linkedin, Telegram, Whatsapp } from '@/assets/connector';
 const Icon = [GitHub, Linkedin, Telegram, Whatsapp ];
 
 export default function About({ AboutRef } : any) {
     return (
-        <div ref={AboutRef} className="w-full h-full pb-30 flex items-center justify-center pt-10">
+        <div ref={AboutRef} className="w-full h-full pb-30 flex items-center justify-center pt-10 border-b border-[#ffffff]/20">
             <div className="w-full lg:w-320 h-full pl-15 pt-20 pb-20 pr-15">
                 <header className="w-full flex flex-col items-start">
                     <span className="text-[#c8f75c] font-[Inter] flex justify-center items-center gap-5 font-medium text-[13px]">01 <div className="w-5 h-0.5 bg-[#c8f75c]"></div>  ABOUT</span>
-                    
+
                     <div className="mt-3 w-full lg:w-150">
                         <h3 className="text-[#ffffff] font-[Inter] font-bold text-[40px] leading-10">A frontend developer - build with care.</h3>
                         <p className="font-[Inter] text-[15px] text-[#ffffff]/70"></p>
@@ -104,7 +116,7 @@ export default function About({ AboutRef } : any) {
                 <div className="flex flex-col md:flex-row lg:flex-row w-full mt-10">
                     <div className="w-[40%] h-full hidden lg:flex">
                         <div className="flex w-100 lg:w-100 h-90.5 bg-[#ffffff]/5 rounded-2xl flex-col items-center gap-3 border border-[#ffffff]/20 pt-2.5">
-                            <div style={{ backgroundImage: `url(${Mi.src})`}} className="w-95 h-65 bg-cover bg-center rounded-xl"></div>
+                            <div style={{ backgroundImage: `url(${Mi.src})`}} className="w-95 h-65 bg-cover bg-bottom rounded-xl"></div>
 
                             <div className='w-95 h-17 p-2.5 bg-[#1d1f24] rounded-xl flex justify-between ring ring-[#ffffff]/20'>
                                 <div className='flex flex-col'>
@@ -113,7 +125,7 @@ export default function About({ AboutRef } : any) {
                                 </div>
 
                                 <div className='h-full flex items-start'>
-                                    <span className='text-[#ffffff] font-[Inter] text-[12px] pl-4 pr-4 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl flex items-center justify-center gap-3 ring-1 ring-[#ffffff]/20'><div className='w-1.5 h-1.5 bg-yellow-400 rounded-[50px]'></div>Freelance Avaliable</span>
+                                    <span className='text-[#ffffff] font-[Inter] text-[12px] pl-4 pr-4 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl flex items-center justify-center gap-3 ring-1 ring-[#ffffff]/20'><div className='w-1.5 h-1.5 bg-yellow-400 rounded-[50px]'></div>FRONTEND Avaliable</span>
                                 </div>
                             </div>
                         </div>
@@ -144,6 +156,29 @@ export default function About({ AboutRef } : any) {
                     </div>
                 </div>
 
+                {/* TimeLine */}
+                <div className='w-full grid grid-cols-1 lg:grid-cols-12 items-center ring-1 ring-[#ffffff]/20 mt-14 h-20 rounded-xl bg-[#ffffff]/10 shadow-lg shadow-[#ffffff]/10'>
+                    <div className='col-span-3 flex flex-col items-center justify-center font-[Inter]'>
+                        <span className='text-[#ffffff] text-[18px] font-bold'>GED</span>
+                        <p className='text-[#c8f75c] text-[13px]'>Education</p>
+                    </div>
+
+                    <div className='col-span-3 h-full border-l border-r border-[#ffffff]/20 flex flex-col font-[Inter] justify-center items-center'>
+                        <span className='text-[#ffffff] text-[20px] font-bold'>1+</span>
+                        <p className='text-[#c8f75c] text-[13px]'>Years Coding</p>
+                    </div>
+
+                    <div className='col-span-3 h-full border-r border-[#ffffff]/20 flex flex-col font-[Inter] justify-center items-center'>
+                        <span className='text-[#ffffff] text-[20px] font-bold'>3+</span>
+                        <p className='text-[#c8f75c] text-[13px]'>Certificate</p>
+                    </div>
+
+                    <div className='col-span-3 flex flex-col items-center justify-center font-[Inter]'>
+                        <span className='text-[#ffffff] text-[20px] font-bold'>3+</span>
+                        <p className='text-[#c8f75c] text-[13px]'>Products</p>
+                    </div>
+                </div>
+
                 {/* Skills & Tools  */}
                 <div className='w-full mt-20 items-center'>
                     <header className='w-full'>
@@ -153,7 +188,7 @@ export default function About({ AboutRef } : any) {
                     <div className='w-full items-start gap-3 grid grid-cols-1 lg:grid-cols-12 mt-10'>
                         <div className='col-span-4 rounded-2xl p-5 h-ful bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20'>
                             <h3 className='text-[#ffffff] font-[Inter]'>Frontend</h3>
-                            
+
                             <ul className='flex flex-col mt-5'>
                                 {
                                     Frontend.map((data, index) => {
@@ -164,7 +199,12 @@ export default function About({ AboutRef } : any) {
                                                     <span className=' text-[#ffffff]/70 text-[12px] font-[Inter]'>{data.progress}%</span>
                                                 </div>
                                                 <div className='w-full flex items-center justify-start mt-3'>
-                                                    <div style={{ width: `${data.progress}%`}} className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></div>
+                                                    <motion.div
+                                                    initial = {{ width: 0 }}
+                                                    whileInView={{ width: `${data.progress}%` }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 1 }}
+                                                    className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></motion.div>
                                                 </div>
                                             </li>
                                         )
@@ -172,11 +212,11 @@ export default function About({ AboutRef } : any) {
                                 }
                             </ul>
                         </div>
-                        
+
                         {/* Backend */}
                         <div className='col-span-4 rounded-2xl p-5  bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20'>
                             <h3 className='text-[#ffffff] font-[Inter]'>Backend</h3>
-                            
+
                             <ul className='flex flex-col mt-5'>
                                 {
                                     Backend.map((data, index) => {
@@ -187,7 +227,12 @@ export default function About({ AboutRef } : any) {
                                                     <span className=' text-[#ffffff]/70 text-[13px] font-[Inter]'>{data.progress}%</span>
                                                 </div>
                                                 <div className='w-full flex items-center justify-start mt-3'>
-                                                    <div style={{ width: `${data.progress}%`}} className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></div>
+                                                    <motion.div
+                                                    initial = {{ width: 0 }}
+                                                    whileInView={{ width: `${data.progress}%` }}
+                                                    viewport={{ once: true }}
+                                                    transition={{ duration: 1 }}
+                                                    className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></motion.div>
                                                 </div>
                                             </li>
                                         )
@@ -200,7 +245,7 @@ export default function About({ AboutRef } : any) {
                             {/* Language */}
                             <div className='w-full rounded-2xl p-5 bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20'>
                                 <h3 className='text-[#ffffff] font-[Inter]'>Languages</h3>
-                                
+
                                 <ul className='flex flex-col mt-5'>
                                     {
                                         Language.map((data, index) => {
@@ -211,7 +256,12 @@ export default function About({ AboutRef } : any) {
                                                         <span className=' text-[#ffffff]/70 text-[13px] font-[Inter]'>{data.progress}%</span>
                                                     </div>
                                                     <div className='w-full flex items-center justify-start mt-3'>
-                                                        <div style={{ width: `${data.progress}%`}} className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></div>
+                                                        <motion.div
+                                                        initial = {{ width: 0 }}
+                                                        whileInView={{ width: `${data.progress}%` }}
+                                                        viewport={{ once: true }}
+                                                        transition={{ duration: 1 }}
+                                                        className={`bg-[#c8f75c] h-1.5 rounded-3xl`}></motion.div>
                                                     </div>
                                                 </li>
                                             )
@@ -223,16 +273,21 @@ export default function About({ AboutRef } : any) {
                             {/* Tools */}
                             <div className='w-full rounded-2xl p-5  bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20'>
                                 <h3 className='text-[#ffffff] font-[Inter]'>Tools</h3>
-                                
-                                <ul className='flex mt-5 w-full flex-wrap gap-2'>
+
+                                <motion.ul 
+                                variants={container}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.15 }}
+                                className='flex mt-5 w-full flex-wrap gap-2'>
                                     {
                                         Tools.map((tool, index) => {
                                             return (
-                                                <li key={index} className='text-[#ffffff]/70 flex pl-3 pr-3 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl text-[13px] ring-1 ring-[#ffffff]/20 shadow-md shadow-[#ffffff]/5'>{tool}</li>
+                                                <motion.li variants={items} key={index} className='text-[#ffffff]/70 flex pl-3 pr-3 pt-1 pb-1 bg-[#ffffff]/10 rounded-3xl text-[13px] ring-1 ring-[#ffffff]/20 shadow-md shadow-[#ffffff]/5'>{tool}</motion.li>
                                             )
                                         })
                                     }
-                                </ul>
+                                </motion.ul>
                             </div>
                         </div>
                     </div>

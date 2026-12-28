@@ -9,6 +9,13 @@ body::-webkit-scrollbar {
   height: 0;
 }
 
+.maincard:hover .maincardimg {
+    scale: 1.05;
+    transition: all 0.30s;
+}
+
+
+
 @theme inline {
   --font-Inter: var(--font-inter);
   --font-geist: var(--font-geist);

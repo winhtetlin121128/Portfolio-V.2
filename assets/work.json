@@ -1,0 +1,49 @@
+[
+  {
+    "name" : "Lumen Solution",
+    "dscription" : "Lumen is a software house startup company with beginner developer from Vietnam and Myanmar. Just landing page with a few features.",
+    "domain" : "https://lumen-solution.vercel.app",
+    "status" : "Ongoing",
+    "img" : "Lumen"
+  },
+
+  {
+    "name" : "Sayin-SeMan",
+    "description" : "",
+    "domain" : "",
+    "status" : "Ongoing",
+    "img" : "SayinSeMan"
+  },
+
+  {
+    "name" : "Mee Eain",
+    "description" : "Mee-Eain is a hackathon project of EdTech Students Hackathon. Included Learning Roadmap, Quiz, Learn by reading or watching, Explore internship and scholarship, keep streak and xp to buy digital products, realtime chatting and community, play fun games with friends, some features for introvert. Admin Role can manage to volunteer, users and system, Volunteer can learn, On Job Training and get certificate. The Project placed top 5 in hackathon without AI using and took over the other AI projects.",
+    "domain" : "https://meeeain-codebyte.vercel.app",
+    "status" : "Launched",
+    "img" : "MeeEain"
+  },
+
+  {
+    "name" : "The Silent Legacy",
+    "description" : "The Silent Legacy is a project of Space Apps Challenge Hackathon by Nasa. First of all, we choosed the survial guide map project but we were in some casese. So we choosed the title called 'Abandoned but not Forgotten' and created a story line game in 2.5D pixel art style for studying and visting. I recommend to play the game.",
+    "domain" : "https://silent-legacy-orbit-live.vercel.app",
+    "status" : "Launched",
+    "img" : "TheSilentLegacy"
+  },
+
+  {
+    "name" : "The Coffee Club",
+    "description" : "The Landing-Site for Free English Community. Website can visit for about The Coffee Club, Up to day news, Photo Gallery, Nextup Events, Register Forms. This website is non-profit but connected with Gradient for management.",
+    "domain" : "",
+    "status" : "Finished",
+    "img" : "TheCoffeeClub"
+  },
+
+  {
+    "name" : "Portfolio",
+    "description" : "My Portfolio website site for project showcase, skills, services, reviews and contact for work. I'm sharing the easiest way to fix the bugs and how to handle an error. Most of the time students and learner use mailbox for connect me and direct message for their school projects and erros. If you want to my performance you can checkout out the reviews of me.",
+    "domain" : "https://win-htet-lin.vercel.app",
+    "status" : "Launched",
+    "img" : "Portfolio"
+  }
+]

@@ -2,25 +2,50 @@
 "use client"
 
 import Logo from '@/public/WHL.png';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { RefObject } from 'react';
 
-const menutags = ["Home", "About", "Services", "Work", "Contact", "More"] as const;
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+
+const menutags = ["Home", "About", "Work", "Contact"] as const;
 
 
-export default function Hero({ HomeRef, AboutRef, ScrollToSection } : any) {
+export default function Hero({ HomeRef, AboutRef, WorkRef, ScrollToSection } : any) {
 
-    const [isActived, setIsActived] = useState("Home")
+  const [isActived, setIsActived] = useState("Home");
+  const [isScrolled, setIsScrolled] = useState(false);
 
     const handleMenu = (tag : string) => {
         setIsActived(tag)
 
         tag === "Home" ? ScrollToSection(HomeRef) : ""
         tag === "About" ? ScrollToSection(AboutRef) : ""
-    } 
+        tag === "Work" ? ScrollToSection(WorkRef) : ""
+  }
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 80);
+    }
+
+    handleScroll()
+    window.addEventListener("scroll", handleScroll)
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
+
+  })
 
     return (
-        <div className="w-full h-18 flex justify-center items-center sticky z-50 top-0">
+        <div className={`w-full h-18 flex justify-center items-center sticky z-50 top-0 transition-all duration-200 ${isScrolled ? 'border-b border-[#ffffff]/20 backdrop-blur-3xl bg-[#000000]/20' : "border-b border-transparent"}`}>
             <nav className="w-full lg:w-320 h-full pl-10 pr-10 flex justify-between lg:justify-center items-center">
                 <div className='h-full flex justify-start items-center w-[20%] gap-3'>
                     <img src={Logo.src} className='w-14'/>
@@ -32,12 +57,25 @@ export default function Hero({ HomeRef, AboutRef, ScrollToSection } : any) {
                         {
                             menutags.map((tag, index) => {
                                 return (
-                                    <li onClick={() => handleMenu(tag)} key={index} className={`--font-inter text-[13px] pl-3.5 pr-3.5 pt-1.5 pb-1.5 rounded-3xl cursor-pointer transition-all duration-200 ${ isActived === tag ? 'bg-[#c8f75c] text-[#000000]' : "text-[#ffffff]/70"}`}>
+                                    <li onClick={() => handleMenu(tag)} key={index} className={`font-[Inter] text-[12px] pl-3.5 pr-3.5 pt-1.5 pb-1.5 rounded-3xl cursor-pointer transition-all duration-200 ${ isActived === tag ? 'bg-[#c8f75c] text-[#000000]' : "text-[#ffffff]/70"}`}>
                                         {tag}
                                     </li>
                                 )
                             })
                         }
+                        <NavigationMenu>
+                            <NavigationMenuList>
+                                <NavigationMenuItem>
+                                <NavigationMenuTrigger>More</NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                    <NavigationMenuLink>Resource</NavigationMenuLink>
+                                    <NavigationMenuLink>Blog</NavigationMenuLink>
+                                    <NavigationMenuLink>Challenge</NavigationMenuLink>
+                                    <NavigationMenuLink>Collbrate</NavigationMenuLink>
+                                </NavigationMenuContent>
+                                </NavigationMenuItem>
+                            </NavigationMenuList>
+                        </NavigationMenu>
                     </ul>
                 </div>
 

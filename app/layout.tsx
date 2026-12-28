@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", InterLocal.variable, "font-sans", geist.variable, LilitaOne.variable)}
+      className={cn("antialiased", InterLocal.variable, "font-sans", geist.variable, LilitaOne.variable)}
     >
       <body className="min-h-full flex flex-col bg-[#000000]">{children}</body>
     </html>
