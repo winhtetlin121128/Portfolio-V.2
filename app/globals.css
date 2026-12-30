@@ -14,8 +14,6 @@ body::-webkit-scrollbar {
     transition: all 0.30s;
 }
 
-
-
 @theme inline {
   --font-Inter: var(--font-inter);
   --font-geist: var(--font-geist);
@@ -151,4 +149,14 @@ body::-webkit-scrollbar {
   html {
     @apply font-sans;
   }
+}
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+  html[data-magicui-theme-vt="active"]::view-transition-group(root) {
+    animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+  html[data-magicui-theme-vt="active"]::view-transition-new(root) {
+    clip-path: var(--magicui-theme-vt-clip-from);
 }

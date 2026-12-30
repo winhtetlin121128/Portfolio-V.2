@@ -8,8 +8,8 @@ const Workcover = [Lumen, SayinSeMan, MeeEain, TheSilentLegacy, TheCoffeeClub, P
 export default function Work({WorkRef} : any) {
     return (
         <div ref={WorkRef} className="w-full h-full flex justify-center items-center mt-10 pt-20 border-b border-[#ffffff]/20 pb-20">
-            <div className="w-full lg:w-320 h-full pl-15">
-                <header className="w-full flex flex-col items-start">
+            <div className="w-full lg:w-320 h-full lg:pl-15 lg:pr-15">
+                <header className="w-full flex flex-col items-start pl-15 pr-15">
                     <span className="text-[#c8f75c] font-[Inter] flex justify-center items-center gap-5 font-medium text-[13px]">02 <div className="w-5 h-0.5 bg-[#c8f75c]"></div>  WORK</span>
 
                     <div className="mt-3 w-full lg:w-150">
@@ -18,7 +18,7 @@ export default function Work({WorkRef} : any) {
                     </div>
                 </header>
 
-                <div className="w-full h-full p-5 mt-10 gap-5 flex flex-wrap justify-center">
+                <div className="w-full h-full lg:p-5 md:p-5 mt-10 gap-5 flex flex-wrap justify-center">
                     {
                       Workdata.map((data, index) => {
                         return (
@@ -31,7 +31,7 @@ export default function Work({WorkRef} : any) {
                             viewport={{ once: true}}
                             direction="up"
                             key={index}>
-                            <li className='h-95 w-90 bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20 list-none rounded-3xl flex flex-col overflow-hidden transition-all duration-300 hover:ring-1 hover:ring-[#c8f75c]/40 hover:-mt-1 maincard'>
+                            <li className='w-80 h-95 md:h-95 md:w-90 lg:h-95 lg:w-90 bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20 list-none rounded-3xl flex flex-col overflow-hidden transition-all duration-300 hover:ring-1 hover:ring-[#c8f75c]/40 hover:-mt-1 maincard'>
                               <div className='h-[75%] overflow-hidden'>
                                 <div style={{ backgroundImage: `url(${ Workcover[index].src })`}} className='maincardimg w-full h-full border-b border-[#ffffff]/20 bg-cover bg-center'></div>
                               </div>

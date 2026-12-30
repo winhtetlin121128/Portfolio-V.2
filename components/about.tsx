@@ -129,9 +129,9 @@ export default function About({ AboutRef } : any) {
                     </div>
                 </header>
 
-                <div className="flex flex-col md:flex-row lg:flex-row w-full mt-10">
-                    <div className="w-[40%] h-full hidden lg:flex">
-                        <div className="flex w-100 lg:w-100 h-90.5 bg-[#ffffff]/5 rounded-2xl flex-col items-center gap-3 border border-[#ffffff]/20 pt-2.5">
+                <div className="flex flex-col lg:flex-row w-full mt-10 gap-10 lg:gap-0">
+                    <div className="w-full lg:w-[40%] h-full hidden lg:flex md:flex justify-center">
+                        <div className="flex w-100 lg:w-100 h-90.5 bg-[#ffffff]/5 rounded-2xl flex-col items-center gap-3 border border-[#ffffff]/20 pt-2.5 shadow-[0_0_40px_rgba(190,242,100,0.15)]">
                             <div style={{ backgroundImage: `url(${Mi.src})`}} className="w-95 h-65 bg-cover bg-bottom rounded-xl"></div>
 
                             <div className='w-95 h-17 p-2.5 bg-[#1d1f24] rounded-xl flex justify-between ring ring-[#ffffff]/20'>
@@ -148,7 +148,7 @@ export default function About({ AboutRef } : any) {
                     </div>
 
                     {/* Second Box */}
-                    <div className="w-full md:w-[60%] lg:w-[60%] h-full text-[#ffffff]/70 pr-15 flex flex-col gap-5">
+                    <div className="w-full lg:w-[60%] h-full text-[#ffffff]/70 md:pr-15 lg:pr-15 flex flex-col gap-5">
                         <h3 className='font-[Inter] text-[#ffffff] text-[17px]'>Experienced in frontend development with React, Next.js and etc..., backend knowledge with Node.js, Express, Nest.js and Prisma, database knowledge in PostgreSQL and Mongo.</h3>
                         <p className='font-[Inter] text-[15px] leading-6'>I'm a frontend developer who cares deeply about clean code, smooth interactions, and building interfaces that feel fast and intuitive.</p>
                         <p className='font-[Inter] text-[15px] leading-6'>I turn designs and ideas into responsive, production-ready web apps - specializing in React, Next.js, and modern UI systems—plus full-stack tools and mobile apps when a project calls for it.</p>
@@ -173,7 +173,7 @@ export default function About({ AboutRef } : any) {
                 </div>
 
                 {/* TimeLine */}
-                <div className='w-full grid grid-cols-1 lg:grid-cols-12 items-center ring-1 ring-[#ffffff]/20 mt-14 h-20 rounded-xl bg-[#ffffff]/10 shadow-lg shadow-[#ffffff]/10'>
+                <div className='w-full gap-10 lg:gap-0 md:gap-0 grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 items-center ring-1 ring-[#ffffff]/20 mt-14 h-20 rounded-xl bg-[#ffffff]/10 shadow-lg shadow-[#ffffff]/10'>
                     <div className='col-span-3 flex flex-col items-center justify-center font-[Inter]'>
                         <span className='text-[#ffffff] text-[18px] font-bold'>GED</span>
                         <p className='text-[#c8f75c] text-[13px]'>Education</p>

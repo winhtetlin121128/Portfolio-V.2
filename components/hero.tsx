@@ -79,8 +79,8 @@ export default function Hero({ HomeRef, WorkRef, ScrollToSection }: any) {
                     initial = {{ opacity: 0, y: 50 }}
                     animate = {{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.30, duration: 1 }}
-                    className='w-full lg:-[50%] flex justify-center items-center relative scale-[0.63] lg:scale-[1]'>
-                        <div className='w-100 h-100 border border-[#ffffff]/20 bg-[#ffffff]/5 rounded-4xl flex justify-center items-center lg:ml-10'>
+                    className='w-full lg:-[50%] flex justify-center items-center relative scale-[0.63] md:scale-[1] lg:scale-[1]'>
+                        <div className='w-100 h-100 border border-[#ffffff]/20 bg-[#ffffff]/5 rounded-4xl flex justify-center items-center lg:ml-10 shadow-[0_0_40px_rgba(190,242,100,0.15)]'>
                             <div style={{ backgroundImage: `url(${Me.src})`}} className='w-95 h-95 bg-cover bg-center rounded-2xl'></div>
                         </div>
 

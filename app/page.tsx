@@ -83,7 +83,7 @@ export default function App() {
               duration: 0.8,
               ease: "easeOut"
             }}
-            className="w-full h-full"
+            className="w-full h-full -mt-18"
           >
             <Navbar
             ScrollToSection = { ScrollToSection }
@@ -106,7 +106,12 @@ export default function App() {
             <Contactsection
             ContactRef = {ContactRef}
             />
-            <Footer />
+            <Footer 
+            ScrollToSection = {ScrollToSection}
+            HomeRef = {HomeRef}
+            AboutRef = {AboutRef}
+            WorkRef = {WorkRef}
+            />
           </motion.div>
         )}
 

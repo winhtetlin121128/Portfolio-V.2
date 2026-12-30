@@ -14,6 +14,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
+import { section } from 'motion/react-client';
 
 const menutags = ["Home", "About", "Work", "Contact"] as const;
 
@@ -30,21 +31,53 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToS
         tag === "About" ? ScrollToSection(AboutRef) : ""
         tag === "Work" ? ScrollToSection(WorkRef) : ""
         tag === "Contact" ? ScrollToSection(ContactRef) : ""
-  }
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 80);
     }
 
-    handleScroll()
-    window.addEventListener("scroll", handleScroll)
+    useEffect(() => {
+        const handleScroll = () => {
+        setIsScrolled(window.scrollY > 80);
+        }
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
+        handleScroll()
+        window.addEventListener("scroll", handleScroll)
 
-  })
+        return () => {
+        window.removeEventListener("scroll", handleScroll)
+        }
+
+    })
+
+    useEffect(() => {
+
+        const sections = [
+            { name: "Home", ref: HomeRef },
+            { name: "About", ref: AboutRef },
+            { name: "Work", ref: WorkRef },
+            { name: "Contact", ref: ContactRef}
+        ];
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsActived(entry.target.dataset.section);
+                    }
+                });
+            },
+            {
+                root: null,
+                threshold: 0,
+                rootMargin: "-25% 0px -65% 0px"
+            }
+        );
+
+        sections.forEach(({ name, ref }) => {
+            if (ref.current) {
+                ref.current.dataset.section = name;
+                observer.observe(ref.current);
+            }
+        });
+    })
 
     return (
         <div className={`w-full h-18 flex justify-center items-center sticky z-50 top-0 transition-all duration-200 ${isScrolled ? 'border-b border-[#ffffff]/20 backdrop-blur-3xl bg-[#000000]/20' : "border-b border-transparent"}`}>

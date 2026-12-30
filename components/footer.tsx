@@ -2,7 +2,16 @@
 import Logo from '@/public/WHL.png';
 const menutags = ["Home", "About", "Work", "Challenge", "Resource"]
 
-export default function Footer() {
+export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } : any) {
+
+    const handleScroll = (element : string) => {
+        element === "Home" ? ScrollToSection(HomeRef) : ""
+        element === "About" ? ScrollToSection(AboutRef) : ""
+        element === "Work" ? ScrollToSection(WorkRef) : ""
+
+
+    }
+
     return (
         <div className="w-full h-40 border-t border-[#ffffff]/20 flex justify-center">
             <footer className="w-full lg:w-320 h-full flex flex-col jusity-center pl-15 pr-15 items-center">
@@ -17,11 +26,11 @@ export default function Footer() {
                         </div>
                     </div>
 
-                    <div className='flex'>
+                    <div className='hidden md:flex lg:flex'>
                         {
                             menutags.map((element, index) => {
                                 return (
-                                    <li key={index} className='pl-4 pr-4 pt-1 pb-1 text-[13px] text-[#ffffff]/60 list-none'>
+                                    <li onClick={() => handleScroll(element)} key={index} className={`pl-4 pr-4 pt-1 pb-1 text-[13px] text-[#ffffff]/60 list-none cursor-pointer transition-all duration-200 hover:text-[#ffffff] `}>
                                         {element}
                                     </li>
                                 )
@@ -30,7 +39,7 @@ export default function Footer() {
                     </div>
                 </div>
                 <div className="flex justify-between w-full mt-3 pl-3 pr-3">
-                    <span className="text-[#ffffff]/60 font-[Inter] text-[13px]">&copy; 2026 Win Htet Lin, All right reserved.</span>
+                    <span className="text-[#ffffff]/60 font-[Inter] text-[13px] flex items-center justify-center gap-3">&copy; 2026 <span className='hidden md:flex lg:flex'>Win Htet Lin, All right reserved.</span></span>
                     <span className="text-[#ffffff]/60 font-[Inter] text-[13px]">Built with Next.js</span>
                 </div>
             </footer>

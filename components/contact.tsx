@@ -15,6 +15,7 @@ const items = [
   { label: "E-commerce", value: "E-commerce" },
   { label: "Landing", value: "Landing" },
   { label: "Job Hiring", value: "Job Hiring" },
+  { label: "Customize", value: "Customize" },
 ]
 
 
@@ -42,7 +43,7 @@ export default function Contact({ ContactRef } : any) {
     return (
         <div ref={ContactRef} className="w-full h-full flex justify-center">
             <div className="w-full h-full lg:w-320 lg:pl-15 lg:pr-15 pt-20 pb-20">
-                <header className="w-full flex flex-col items-start pl-3">
+                <header className="w-full flex flex-col items-start pl-15 pr-10">
                     <span className="text-[#c8f75c] font-[Inter] flex justify-center items-center gap-5 font-medium text-[13px]">03 <div className="w-5 h-0.5 bg-[#c8f75c]"></div>  Contact</span>
 
                     <div className="mt-3 w-full lg:w-150">
@@ -75,7 +76,7 @@ export default function Contact({ ContactRef } : any) {
                         </div>
 
                         <div className='w-full lg:w-[50%] flex items-start pt-10 justify-center'>
-                            <form action="submit" className="w-[80%] rounded-3xl flex flex-col items-center -mr-10">
+                            <form action="submit" className="w-[80%] rounded-3xl flex flex-col items-center lg:-mr-10">
 
                                 <label className='text-[#ffffff]/70 w-full pl-8 text-[13px] mb-1'>Fullname</label>
                                 <Input placeholder='username'/>
