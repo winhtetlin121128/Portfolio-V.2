@@ -173,26 +173,50 @@ export default function About({ AboutRef } : any) {
                 </div>
 
                 {/* TimeLine */}
-                <div className='w-full gap-10 lg:gap-0 md:gap-0 grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 items-center ring-1 ring-[#ffffff]/20 mt-14 h-20 rounded-xl bg-[#ffffff]/10 shadow-lg shadow-[#ffffff]/10'>
-                    <div className='col-span-3 flex flex-col items-center justify-center font-[Inter]'>
-                        <span className='text-[#ffffff] text-[18px] font-bold'>GED</span>
-                        <p className='text-[#c8f75c] text-[13px]'>Education</p>
+                <div className='w-full gap-10 lg:gap-0 md:gap-0 grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 items-center mt-14 lg:h-10 rounded-xl'>
+                    <div className='col-span-2 h-full flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light border-l lg:border-none border-[#ffffff]/20'>LOCATION</span>
+                            <p className='text-[#ffffff] text-[13px] font-medium'>Yangon, Myanmar</p>
+                        </div>
                     </div>
 
-                    <div className='col-span-3 h-full border-l border-r border-[#ffffff]/20 flex flex-col font-[Inter] justify-center items-center'>
-                        <span className='text-[#ffffff] text-[20px] font-bold'>1+</span>
-                        <p className='text-[#c8f75c] text-[13px]'>Years Coding</p>
+                    <div className='col-span-2 h-full border-l border-[#ffffff]/20 flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light'>NATIONALITY</span>
+                            <p className='text-[#ffffff] text-[13px] font-medium'>Myanmar</p>
+                        </div>
                     </div>
 
-                    <div className='col-span-3 h-full border-r border-[#ffffff]/20 flex flex-col font-[Inter] justify-center items-center'>
-                        <span className='text-[#ffffff] text-[20px] font-bold'>3+</span>
-                        <p className='text-[#c8f75c] text-[13px]'>Certificate</p>
+                    <div className='col-span-2 h-full border-l border-[#ffffff]/20 flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light'>EDUCATION</span>
+                            <p className='text-[#ffffff] text-[13px] font-medium'>Strategy First College</p>
+                        </div>
                     </div>
 
-                    <div className='col-span-3 flex flex-col items-center justify-center font-[Inter]'>
-                        <span className='text-[#ffffff] text-[20px] font-bold'>3+</span>
-                        <p className='text-[#c8f75c] text-[13px]'>Products</p>
+                    <div className='col-span-2 h-full border-l border-[#ffffff]/20 flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light'>FREELANCE</span>
+                            <p className='text-[#c8f75c] text-[13px] font-medium'>Available</p>
+                        </div>
                     </div>
+
+                    <div className='col-span-2 h-full border-l border-[#ffffff]/20 flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light'>DREGREE</span>
+                            <p className='text-[#ffffff] text-[13px] font-medium'>GED</p>
+                        </div>
+                    </div>
+
+                    <div className='col-span-2 border-l border-[#ffffff]/20 h-full flex justify-start pl-8 items-center font-[Inter]'>
+                        <div>
+                            <span className='text-[#ffffff]/70 text-[12px] font-light'>Shipped</span>
+                            <p className='text-[#ffffff] text-[13px] font-medium'>3+ Products</p>
+                        </div>
+                    </div>
+
+                    
                 </div>
 
                 {/* Skills & Tools  */}
