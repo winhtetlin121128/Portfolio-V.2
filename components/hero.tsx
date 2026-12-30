@@ -1,9 +1,11 @@
+"use client"
 
 import { GridPattern  } from '@/components/ui/grid-pattern';
 import { cn } from "@/lib/utils";
 
 import { GitHub, Linkedin, Telegram, Whatsapp } from '@/assets/connector';
-const Icon = [GitHub, Linkedin, Telegram, Whatsapp ];
+const Icon = [GitHub, Linkedin, Telegram, Whatsapp];
+const IconText = ["GitHub", "Linkedin", "Telegram", "Whatsapp"]
 import Me from '@/public/image5.png';
 import Location from '@/public/map.png';
 import Code from '@/public/code.png';
@@ -11,7 +13,22 @@ import Code from '@/public/code.png';
 import { motion } from 'motion/react';
 
 
-export default function Hero({ HomeRef  } : any) {
+export default function Hero({ HomeRef, WorkRef, ScrollToSection }: any) {
+
+    const links = {
+        GitHub: process.env.NEXT_PUBLIC_GITHUB_URL,
+        Linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL,
+        Whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL,
+        Telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL,
+    };
+
+    const handlecontact = (data: string) => {
+        const url = links[data as keyof typeof links];
+
+        if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    }
 
     return (
         <div ref={ HomeRef } className="w-full h-full relative flex justify-center items-center pb-20 border-b border-[#ffffff]/20">
@@ -35,8 +52,8 @@ export default function Hero({ HomeRef  } : any) {
                         <p className='text-[#ffffff]/70 text-[15px] --font-inter lg:w-130 mt-3 text-center lg:text-start w-full'>Hi, I'm Win Htet Lin - a frontend developer with 1+ years of experience in React, Shadci, TailwindCss and Next.js, Knowledge in Node.js, Express and Prisma. I've built responsive, user-friendly apps and I'm passionate about clean, efficient UI that works seamlessly across devices.</p>
 
                         <div className='flex mt-10 gap-3'>
-                            <button className='pl-5 pr-5 pt-1.5 pb-1.5 rounded-[50px] boder border-transparent bg-[#c8f75c] text-[#000000] font-[LilitaOne] text-[15px] cursor-pointer'>View My Work</button>
-                            <button className='pl-5 pr-5 pt-1.5 pb-1.5 rounded-[50px] bg-transparent border border-[#ffffff]/20 text-[#ffffff]/80 font-[LilitaOne] text-[15px] cursor-pointer'>Get Resume</button>
+                            <button onClick={() => ScrollToSection(WorkRef)} className='pl-5 pr-5 pt-1.5 pb-1.5 rounded-[50px] boder border-transparent bg-[#c8f75c] text-[#000000] font-[LilitaOne] text-[15px] cursor-pointer'>View My Work</button>
+                            <a href='/resume.pdf' target='_blank' rel='noopener noreferrer' className='pl-5 pr-5 pt-1.5 pb-1.5 rounded-[50px] bg-transparent border border-[#ffffff]/20 text-[#ffffff]/80 font-[LilitaOne] text-[15px] cursor-pointer'>Get Resume</a>
                         </div>
 
                         <div className='flex justify-center items-center mt-15 font-[Inter] gap-3 text-[#ffffff]/80'>
@@ -44,8 +61,8 @@ export default function Hero({ HomeRef  } : any) {
                                 {
                                     Icon.map((data, index) => {
                                         return(
-                                            <li key={index} className='w-9 h-9 rounded-[50px] border border-[#ffffff]/20 flex justify-center items-center bg-[#ffffff]/10 cursor-pointer'>
-                                                <img src={data.src} className='w-4'/>
+                                            <li onClick={() => handlecontact(IconText[index])} key={index} className='w-9 h-9 rounded-[50px] border border-[#ffffff]/20 flex justify-center items-center bg-[#ffffff]/10 cursor-pointer'>
+                                                <img src={data.src} className='w-4' alt={IconText[index]}/>
                                             </li>
                                         )
                                     })

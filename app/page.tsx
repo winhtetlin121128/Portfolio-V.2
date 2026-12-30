@@ -94,6 +94,8 @@ export default function App() {
             />
             <Herosection
             HomeRef = { HomeRef }
+            WorkRef = {WorkRef}
+            ScrollToSection = {ScrollToSection}
             />
             <Aboutsection
             AboutRef = {AboutRef}

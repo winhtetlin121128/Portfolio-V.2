@@ -85,6 +85,7 @@ const Language = [
 
 const Tools = ["Git & GitHub", "Figma", "VS Code", "Postman", "Vercel", "Railway", "Neon"]
 import { motion } from 'motion/react';
+const IconText = ["GitHub", "Linkedin", "Telegram", "Whatsapp"]
 
 //animate
 const container = {
@@ -99,6 +100,21 @@ const items = {
 
 import { GitHub, Linkedin, Telegram, Whatsapp } from '@/assets/connector';
 const Icon = [GitHub, Linkedin, Telegram, Whatsapp ];
+
+    const links = {
+        GitHub: process.env.NEXT_PUBLIC_GITHUB_URL,
+        Linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL,
+        Whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL,
+        Telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL,
+    };
+
+    const handlecontact = (data: string) => {
+        const url = links[data as keyof typeof links];
+
+        if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    }
 
 export default function About({ AboutRef } : any) {
     return (
@@ -139,13 +155,13 @@ export default function About({ AboutRef } : any) {
                         <p className='font-[Inter] text-[15px] leading-6'>Currently open to freelance projects, landing pages, and custom web apps. My goal is to ship reliable software that solves real problems and looks sharp on every screen.</p>
 
                         <div className='flex gap-5'>
-                            <button className='bg-[#ffffff] text-[#000000] font-[Inter] pl-5 pr-5 pt-1.5 pb-1.5 rounded-3xl text-[13px] font-medium'>Get Resume</button>
+                            <a href='/resume.pdf' target='_blank' rel='noopener noreferrer' className='bg-[#ffffff] text-[#000000] font-[Inter] pl-5 pr-5 pt-1.5 pb-1.5 rounded-3xl text-[13px] font-medium'>Get Resume</a>
 
                             <ul className='flex gap-2'>
                                 {
                                     Icon.map((data, index) => {
                                         return(
-                                            <li key={index} className='w-9 h-9 rounded-[50px] border border-[#ffffff]/20 flex justify-center items-center bg-[#ffffff]/10 cursor-pointer'>
+                                            <li onClick={() => handlecontact(IconText[index])} key={index} className='w-9 h-9 rounded-[50px] border border-[#ffffff]/20 flex justify-center items-center bg-[#ffffff]/10 cursor-pointer'>
                                                 <img src={data.src} className='w-4'/>
                                             </li>
                                         )
@@ -274,7 +290,7 @@ export default function About({ AboutRef } : any) {
                             <div className='w-full rounded-2xl p-5  bg-[#ffffff]/10 ring-1 ring-[#ffffff]/20'>
                                 <h3 className='text-[#ffffff] font-[Inter]'>Tools</h3>
 
-                                <motion.ul 
+                                <motion.ul
                                 variants={container}
                                 initial="hidden"
                                 whileInView="visible"

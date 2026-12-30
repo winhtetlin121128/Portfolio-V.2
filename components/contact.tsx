@@ -18,10 +18,27 @@ const items = [
 ]
 
 
-const Social = ["GitHub", "Linkedin", "Telegam", "WhatsApp"];
+const Social = ["GitHub", "Linkedin", "Telegam", "Whatsapp"];
 const Icon = [GitHub, Linkedin, Telegram, Whatsapp];
 
+
 export default function Contact({ ContactRef } : any) {
+
+    const links = {
+        GitHub: process.env.NEXT_PUBLIC_GITHUB_URL,
+        Linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL,
+        Whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL,
+        Telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL,
+    };
+
+    const handlecontact = (element: string) => {
+        const url = links[element as keyof typeof links];
+
+        if (url) {
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    }
+
     return (
         <div ref={ContactRef} className="w-full h-full flex justify-center">
             <div className="w-full h-full lg:w-320 lg:pl-15 lg:pr-15 pt-20 pb-20">
@@ -41,7 +58,7 @@ export default function Contact({ ContactRef } : any) {
                                 {
                                     Social.map((element, index) => {
                                         return (
-                                            <li key={index} className="w-[90%] lg:w-[75%] h-14 list-none ring-1 ring-[#ffffff]/20 bg-[#ffffff]/10 rounded-[12px] flex items-center justify-start gap-5 pl-2">
+                                            <li onClick={() => handlecontact(element)} key={index} className="w-[90%] lg:w-[75%] h-14 list-none ring-1 ring-[#ffffff]/20 bg-[#ffffff]/10 rounded-[12px] flex items-center justify-start gap-5 pl-2 cursor-pointer">
                                                 <div className="w-9 h-9 ring-1 ring-[#ffffff]/20 rounded-sm flex items-center justify-center"><img src={Icon[index].src} className='w-4 h-4 rounded-[2px]'/></div>
                                                 <span className="text-[#ffffff]/70 font-[Inter] text-[15px] font-medium">{element}</span>
                                             </li>
