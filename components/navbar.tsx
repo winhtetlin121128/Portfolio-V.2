@@ -60,7 +60,11 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToS
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        setIsActived(entry.target.dataset.section);
+                       const section = entry.target.getAttribute("data-section");
+
+                        if (section) {
+                            setIsActived(section);
+                        }
                     }
                 });
             },
