@@ -8,8 +8,6 @@ export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } :
         element === "Home" ? ScrollToSection(HomeRef) : ""
         element === "About" ? ScrollToSection(AboutRef) : ""
         element === "Work" ? ScrollToSection(WorkRef) : ""
-
-
     }
 
     return (

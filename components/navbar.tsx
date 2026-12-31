@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/navigation-menu"
 import { section } from 'motion/react-client';
 
-const menutags = ["Home", "About", "Work", "Contact"] as const;
+const menutags = ["Home", "About", "Work", "Contact"] as const; 
 
 
 export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToSection } : any) {
@@ -92,7 +92,7 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToS
                 </div>
 
                 <div className='hidden lg:flex justify-center items-centers w-[60%] '>
-                    <ul className='flex gap-1 justify-center border border-[#ffffff]/20 pl-1.5 pr-1.5 pt-1 pb-1 rounded-4xl bg-[#ffffff]/10'>
+                    <ul className='flex gap-1 justify-center border border-[#ffffff]/20 pl-1.5 pr-1.5 pt-1.5 pb-1.5 rounded-4xl bg-[#ffffff]/10'>
                         {
                             menutags.map((tag, index) => {
                                 return (
@@ -105,7 +105,7 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToS
                         <NavigationMenu>
                             <NavigationMenuList>
                                 <NavigationMenuItem>
-                                <NavigationMenuTrigger>More</NavigationMenuTrigger>
+                                <NavigationMenuTrigger className='cursor-not-allowed' disabled>More</NavigationMenuTrigger>
                                 <NavigationMenuContent>
                                     <NavigationMenuLink render={<Link href='/resource' />}>Resource</NavigationMenuLink>
                                     <NavigationMenuLink>Blog</NavigationMenuLink>
@@ -119,7 +119,7 @@ export default function Hero({ HomeRef, AboutRef, WorkRef, ContactRef, ScrollToS
                 </div>
 
                 <div className='w-ful lg:w-[20%] flex justify-end'>
-                    <button className='pl-3.5 pr-3.5 pt-2 pb-2 text-[#ffffff]/70 bg-[#ffffff]/20 rounded-3xl text-[13px] border border-[#ffffff]/20 --font-inter cursor-pointer'>Hire Me</button>
+                    <a href='/resume.pdf' target='_blank' rel='noopener noreferrer' className='pl-3.5 pr-3.5 pt-2 pb-2 text-[#ffffff]/70 bg-[#ffffff]/20 rounded-3xl text-[13px] border border-[#ffffff]/20 --font-inter cursor-pointer'>Resume</a>
                 </div>
             </nav>
         </div>
