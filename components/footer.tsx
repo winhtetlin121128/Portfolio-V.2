@@ -13,7 +13,7 @@ export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } :
         element === "Work" ? ScrollToSection(WorkRef) : ""
     }
     
-    const [year, setYear] = useState(null);
+    const [year, setYear] = useState<number | null>(null);
 
     useEffect(() => {
         setYear(new Date().getFullYear());
