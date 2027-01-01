@@ -1,5 +1,6 @@
 
 import Logo from '@/public/WHL.png';
+import { useEffect } from 'react';
 const menutags = ["Home", "About", "Work", "Challenge", "Resource"]
 
 export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } : any) {
@@ -8,6 +9,12 @@ export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } :
         element === "Home" ? ScrollToSection(HomeRef) : ""
         element === "About" ? ScrollToSection(AboutRef) : ""
         element === "Work" ? ScrollToSection(WorkRef) : ""
+    }
+
+    const getTimeupdate = () => {
+        const year = new Date().getFullYear();
+
+        return year;
     }
 
     return (
@@ -37,7 +44,7 @@ export default function Footer({ ScrollToSection, HomeRef, AboutRef, WorkRef } :
                     </div>
                 </div>
                 <div className="flex justify-between w-full mt-3 pl-3 pr-3">
-                    <span className="text-[#ffffff]/60 font-[Inter] text-[13px] flex items-center justify-center gap-3">&copy; 2026 <span className='hidden md:flex lg:flex'>Win Htet Lin, All right reserved.</span></span>
+                    <span className="text-[#ffffff]/60 font-[Inter] text-[13px] flex items-center justify-center gap-3">&copy; {getTimeupdate()} <span className='hidden md:flex lg:flex'>Win Htet Lin, All right reserved.</span></span>
                     <span className="text-[#ffffff]/60 font-[Inter] text-[13px]">Built with Next.js</span>
                 </div>
             </footer>
