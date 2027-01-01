@@ -55,27 +55,7 @@ export default function App() {
 
   return (
     <div className="w-full h-full bg-[#07080a]">
-      <AnimatePresence mode="wait">
-
-        {showTerminal ? (
-          <motion.div
-            key="terminal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 0.98 }}
-            transition={{ duration: 0.5 }}
-            className="w-full h-screen flex justify-center items-center"
-          >
-            <Terminal>
-              <TypingAnimation>&gt; pnpm dlx winhtetlin@latest</TypingAnimation>
-              <AnimatedSpan>&gt; Loading projects &amp; case studies...</AnimatedSpan>
-              <AnimatedSpan>&gt; Initializing React, TypeScript &amp; Tailwind UI.</AnimatedSpan>
-              <AnimatedSpan>&gt; Ready for work &amp; client inquiries.</AnimatedSpan>
-              <TypingAnimation>&gt; Welcome to my portfolio.</TypingAnimation>
-            </Terminal>
-          </motion.div>
-        ) : (
-          <motion.div
+      <motion.div
             key="portfolio"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,7 +63,7 @@ export default function App() {
               duration: 0.8,
               ease: "easeOut"
             }}
-            className="w-full h-full -mt-18"
+            className="w-full h-full -mt-17"
           >
             <Navbar
             ScrollToSection = { ScrollToSection }
@@ -113,9 +93,6 @@ export default function App() {
             WorkRef = {WorkRef}
             />
           </motion.div>
-        )}
-
-      </AnimatePresence>
     </div>
   )
 }
