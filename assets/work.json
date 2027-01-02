@@ -1,10 +1,14 @@
 [
   {
     "name" : "Lumen Solution",
-    "dscription" : "Lumen is a software house startup company with beginner developer from Vietnam and Myanmar. Just landing page with a few features.",
+    "description" : "Lumen is a software house startup company with beginner developer from Vietnam and Myanmar. Just landing page with a few features.",
     "domain" : "https://lumen-solution.vercel.app",
+    "details" : "Lumen Solution is an early-stage software studio and collaborative team spanning Myanmar and Vietnam, focused on turning client ideas into responsive web experiences. The initial release centers on a high-conversion marketing landing page, core service showcases, and foundational fullstack scaffolding designed to scale into client portals and internal management systems.",
     "status" : "Ongoing",
-    "img" : "Lumen"
+    "img" : "Lumen",
+    "vd" : "lumen",
+    "role" : "Fullstack Engineer",
+    "timeline" : "December 2026 - Ongoing"
   },
 
   {
